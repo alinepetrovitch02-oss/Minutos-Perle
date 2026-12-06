@@ -164,14 +164,12 @@ input,button,select,textarea{max-width:100%}
   <p class="accepted-update-intro">Informe o total de minutos aceitos desde o início, conforme aparece no minute.</p>
   <div class="settings-grid"><div><label for="acceptedTotalQuickInput">Total de minutos aceitos</label><input id="acceptedTotalQuickInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 12000"></div></div>
   <div class="settings-actions"><button id="updateAcceptedQuickBtn" type="button">Atualizar minutos aceitos</button></div>
-  <details class="settings-help"><summary>Entenda como funciona</summary><p>O aplicativo considera automaticamente os minutos que já estão registrados como pagos e pendentes de pagamento. A diferença entre esses valores e o total informado será adicionada aos minutos aceitos, retirando a mesma quantidade dos minutos que estão em análise. Você só precisa informar o total que aparece na plataforma. O cálculo é feito automaticamente.</p></details>
 </section>
 <section class="accepted-update-card rejected-update-card">
   <h2>Atualize seus minutos reprovados</h2>
-  <p class="accepted-update-intro">Informe o total de minutos reprovados desde o início, conforme aparece na plataforma. O aplicativo ajustará somente a diferença, retirando ou devolvendo minutos de Em análise. O total informado substitui o anterior, não é somado.</p>
+  <p class="accepted-update-intro"></p>
   <div class="settings-grid"><div><label for="rejectedTotalQuickInput">Total de minutos reprovados</label><input id="rejectedTotalQuickInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 300"></div></div>
   <div class="settings-actions"><button id="updateRejectedQuickBtn" type="button">Atualizar minutos reprovados</button></div>
-  <details class="settings-help"><summary>Entenda como funciona</summary><p>Informe o total acumulado de minutos reprovados desde o início. Se o total informado for maior que o atual, somente a diferença será retirada de Em análise e transferida para Reprovadas. Se for menor, a diferença volta para Em análise. Os minutos reprovados que já existem não serão somados novamente.</p></details>
 </section>
 <section class="accepted-update-card pending-update-card pending-yellow">
   <h2>Adicione aqui os minutos pendentes de pagamento</h2>
