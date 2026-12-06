@@ -161,20 +161,20 @@ input,button,select,textarea{max-width:100%}
 <div class="reset-row"><button id="undo" class="undo">Desfazer última ação</button></div></div><section id="officialHoursView" hidden><div class="history-head"><h2>Consulta Oficial de Horas</h2><button id="officialHoursBack" class="btn-secondary" type="button">Voltar</button></div><div class="official-panel-shell"><iframe id="officialHoursFrame" title="Painel Oficial de Horas" src="https://painel-oficial-horas.vercel.app" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section><section id="historyView" hidden><div class="history-head"><h2>Histórico</h2><button id="backToDashboard" class="btn-secondary">Voltar</button></div><div id="historyList"></div></section><section id="settingsView" hidden><div class="history-head"><h2>Configurações</h2><button id="settingsBack" class="btn-secondary">Voltar</button></div>
 <section class="accepted-update-card">
   <h2>Atualize seus minutos aceitos</h2>
-  <p class="accepted-update-intro">Informe o total de minutos aceitos desde o início, conforme aparece no minute.</p>
-  <div class="settings-grid"><div><label for="acceptedTotalQuickInput">Total de minutos aceitos</label><input id="acceptedTotalQuickInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 12000"></div></div>
+  
+  <div class="settings-grid"><div><label for="acceptedTotalQuickInput">Total de minutos aceitos como está no minute</label><input id="acceptedTotalQuickInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 12000"></div></div>
   <div class="settings-actions"><button id="updateAcceptedQuickBtn" type="button">Atualizar minutos aceitos</button></div>
 </section>
 <section class="accepted-update-card rejected-update-card">
   <h2>Atualize seus minutos reprovados</h2>
   <p class="accepted-update-intro"></p>
-  <div class="settings-grid"><div><label for="rejectedTotalQuickInput">Total de minutos reprovados</label><input id="rejectedTotalQuickInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 300"></div></div>
+  <div class="settings-grid"><div><label for="rejectedTotalQuickInput">Total de minutos reprovados como está no minute</label><input id="rejectedTotalQuickInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 300"></div></div>
   <div class="settings-actions"><button id="updateRejectedQuickBtn" type="button">Atualizar minutos reprovados</button></div>
 </section>
 <section class="accepted-update-card pending-update-card pending-yellow">
   <h2>Adicione aqui os minutos pendentes de pagamento</h2>
-  <p class="accepted-update-intro">Informe somente os minutos que deseja adicionar agora como pendentes de pagamento. Eles serão descontados das categorias disponíveis e ficarão separados até serem marcados como pagos no Histórico.</p>
-  <div class="settings-grid"><div><label for="pendPayMin">Minutos pendentes de pagamento a adicionar</label><input id="pendPayMin" type="number" min="1" step="1" inputmode="numeric" placeholder="Ex.: 1200"></div></div>
+  
+  <div class="settings-grid"><div><label for="pendPayMin">Total de minutos pendentes de pagamento</label><input id="pendPayMin" type="number" min="1" step="1" inputmode="numeric" placeholder="Ex.: 1200"></div></div>
   <p class="hint" id="pendPayCurrent"></p>
   <div class="settings-actions"><button id="pendPayBtn" type="button">Adicionar minutos pendentes</button></div>
 </section>
