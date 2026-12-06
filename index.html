@@ -300,9 +300,9 @@ let persistStartupState=!initialSetupPending;try{if(localStorage.getItem(FIRSTSE
 // Aviso de nova atualização: a chave V4 identifica esta publicação; incremente em cada nova versão.
 (async function(){
   const platformSuffix=(typeof SFX!=='undefined'?SFX:'');
-  const updatePromptKey='painelMinutosNovaAtualizacaoPerguntadaV9'+platformSuffix;
+  const updatePromptKey='painelMinutosNovaAtualizacaoPerguntadaV10'+platformSuffix;
   try{if(localStorage.getItem(updatePromptKey)==='1')return;}catch(e){return;}
-  const accepted=confirm('✨ MEUS MINUTOS — VERSÃO 2.9!\n\nHá uma nova atualização disponível.\n\nDeseja atualizar agora? Seus minutos, pagamentos, metas e histórico serão preservados.');
+  const accepted=confirm('Há uma nova versão do app disponível. Deseja atualizar?');
   try{localStorage.setItem(updatePromptKey,'1');}catch(e){}
   if(!accepted)return;
   try{
