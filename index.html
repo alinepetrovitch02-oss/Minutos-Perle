@@ -121,6 +121,16 @@ input,button,select,textarea{max-width:100%}
 .accepted-update-card .settings-help>summary{color:#dceeff}
 .accepted-update-card .settings-help>summary:after{color:#9bd1ff}
 .accepted-update-card .settings-help>p{color:#d6eaff;font-size:11px;line-height:1.5}
+.rejected-update-card{background:#3a2025;border-color:#a9434d}
+.rejected-update-card h2{color:#ff9da5}
+.rejected-update-card .accepted-update-intro{color:#ffe0e2}
+.rejected-update-card .settings-grid label{color:#ffe5e7}
+.rejected-update-card .settings-grid input{background:#241519;border-color:#a85a63;color:#fff}
+.rejected-update-card .settings-actions button{background:#ef777f;color:#321014}
+.rejected-update-card .settings-help{background:#30191e;border-color:#75404a}
+.rejected-update-card .settings-help>summary{color:#ffe0e2}
+.rejected-update-card .settings-help>summary:after{color:#ff9da5}
+.rejected-update-card .settings-help>p{color:#ffe0e2}
 
 
 .pending-yellow{background:#493817!important;border-color:#a8832d!important;color:#fff8df}
@@ -155,6 +165,13 @@ input,button,select,textarea{max-width:100%}
   <div class="settings-grid"><div><label for="acceptedTotalQuickInput">Total de minutos aceitos</label><input id="acceptedTotalQuickInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 12000"></div></div>
   <div class="settings-actions"><button id="updateAcceptedQuickBtn" type="button">Atualizar minutos aceitos</button></div>
   <details class="settings-help"><summary>Entenda como funciona</summary><p>O aplicativo considera automaticamente os minutos que já estão registrados como pagos e pendentes de pagamento. A diferença entre esses valores e o total informado será adicionada aos minutos aceitos, retirando a mesma quantidade dos minutos que estão em análise. Você só precisa informar o total que aparece na plataforma. O cálculo é feito automaticamente.</p></details>
+</section>
+<section class="accepted-update-card rejected-update-card">
+  <h2>Atualize seus minutos reprovados</h2>
+  <p class="accepted-update-intro">Informe o total de minutos reprovados desde o início, conforme aparece na plataforma. O aplicativo ajustará somente a diferença, retirando ou devolvendo minutos de Em análise. O total informado substitui o anterior, não é somado.</p>
+  <div class="settings-grid"><div><label for="rejectedTotalQuickInput">Total de minutos reprovados</label><input id="rejectedTotalQuickInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Ex.: 300"></div></div>
+  <div class="settings-actions"><button id="updateRejectedQuickBtn" type="button">Atualizar minutos reprovados</button></div>
+  <details class="settings-help"><summary>Entenda como funciona</summary><p>Informe o total acumulado de minutos reprovados desde o início. Se o total informado for maior que o atual, somente a diferença será retirada de Em análise e transferida para Reprovadas. Se for menor, a diferença volta para Em análise. Os minutos reprovados que já existem não serão somados novamente.</p></details>
 </section>
 <section class="accepted-update-card pending-update-card pending-yellow">
   <h2>Adicione aqui os minutos pendentes de pagamento</h2>
@@ -260,7 +277,7 @@ document.getElementById('newDailyGoalBtn').onclick=()=>{const before=snapshotSta
 function rolloverIfNeeded(){if(!s.cycleStartedAt)s.cycleStartedAt=new Date().toISOString();if(!Number.isSafeInteger(Number(s.cyclePaid))||Number(s.cyclePaid)<0)s.cyclePaid=0}
 function lifetimeRaw(){const archived=Array.isArray(s.history)?s.history:[];const paid=(Array.isArray(s.payments)?s.payments:[]).reduce((sum,p)=>sum+(Number(p.minutes)||0),0);const archivedAccepted=archived.reduce((sum,m)=>sum+(Number(m.accepted)||0),0);const archivedPending=archived.reduce((sum,m)=>sum+(Number(m.pending)||Math.max(0,(Number(m.total)||0)-(Number(m.accepted)||0)-(Number(m.rejected)||0))),0);const archivedRejected=archived.reduce((sum,m)=>sum+(Number(m.rejected)||0),0);return{paid,accepted:archivedAccepted+(Number(s.accepted)||0),pending:archivedPending+Math.max(0,(Number(s.total)||0)-(Number(s.accepted)||0)-(Number(s.rejected)||0)),rejected:archivedRejected+(Number(s.rejected)||0)}}
 function lifetimeTotals(){const raw=lifetimeRaw(),adjust=s.lifetimeAdjust&&typeof s.lifetimeAdjust==='object'?s.lifetimeAdjust:{};return{paid:Math.max(0,raw.paid+(Number(adjust.paid)||0)),accepted:Math.max(0,raw.accepted+(Number(adjust.accepted)||0)),pending:Math.max(0,raw.pending+(Number(adjust.pending)||0)),rejected:Math.max(0,raw.rejected+(Number(adjust.rejected)||0)),pendPay:(Array.isArray(s.pendingPayments)?s.pendingPayments:[]).reduce((sum,p)=>sum+(Number(p&&p.minutes)||0),0)}}
-function renderLifetime(){const totals=lifetimeTotals();const total=totals.paid+totals.accepted+totals.pending+totals.rejected+totals.pendPay;putMin('lifeTotal',total);putMin('lifePaid',totals.paid);putMin('lifePendPay',totals.pendPay)}
+function renderLifetime(){const totals=lifetimeTotals();const total=totals.paid+totals.accepted+totals.pending+totals.rejected+totals.pendPay;putMin('lifeTotal',total);putMin('lifePaid',totals.paid);putMin('lifePendPay',totals.pendPay);const pendingMetric=document.getElementById('lifePendPay')?.closest('.lifetime-metric');if(pendingMetric)pendingMetric.style.display=totals.pendPay>0?'':'none'}
 function currentCyclePending(){return Math.max(0,(Number(s.total)||0)-(Number(s.accepted)||0)-(Number(s.rejected)||0))}
 function currentCycleNewlyPaid(){const cycleId='cycle-'+(s.cycleStartedAt||'legacy');return(Array.isArray(s.payments)?s.payments:[]).reduce((sum,p)=>sum+(p&&p.cycleId===cycleId&&p.alreadyExcluded===false?Math.max(0,Number(p.minutes)||0):0),0)}
 let hideFinancialValues=false;
@@ -486,6 +503,27 @@ document.getElementById('updateAcceptedQuickBtn').addEventListener('click',funct
   render();
   fillSettings();
   alert('Minutos aceitos atualizados! A diferença foi ajustada automaticamente entre Aceitos e Em análise.');
+});
+</script>
+<script>
+// Atualiza o total de minutos reprovados, transferindo apenas a diferença de/para Em análise.
+document.getElementById('updateRejectedQuickBtn').addEventListener('click',function(){
+  const input=document.getElementById('rejectedTotalQuickInput');
+  const targetRejected=validWholeNumber(input.value);
+  if(targetRejected===null){alert('Informe um número inteiro de minutos igual ou maior que zero.');input.focus();return;}
+  const current=lifetimeTotals();
+  const difference=targetRejected-current.rejected;
+  if(difference>current.pending){alert('A diferença é maior que os minutos disponíveis em análise ('+fmtMin(current.pending)+' min). Confira o total informado na plataforma antes de atualizar.');input.focus();return;}
+  const raw=lifetimeRaw();
+  const before=snapshotState();
+  const adjustment=s.lifetimeAdjust&&typeof s.lifetimeAdjust==='object'?s.lifetimeAdjust:{paid:0,accepted:0,pending:0,rejected:0};
+  adjustment.rejected=targetRejected-raw.rejected;
+  adjustment.pending=(current.pending-difference)-raw.pending;
+  s.lifetimeAdjust=adjustment;
+  if(!saveOrRestore(before)){fillSettings();return;}
+  render();
+  fillSettings();
+  alert('Minutos reprovados atualizados! Somente a diferença foi ajustada entre Reprovadas e Em análise.');
 });
 </script>
 </body></html>
